@@ -11,15 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ConsoleRouteImport } from './routes/_console'
+import { Route as AcceptInviteRouteImport } from './routes/accept-invite'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PaymentReturnRouteImport } from './routes/payment-return'
 import { Route as PricingRouteImport } from './routes/pricing'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as ConsoleAcademicsRouteImport } from './routes/_console.academics'
 import { Route as ConsoleAdmissionsRouteImport } from './routes/_console.admissions'
 import { Route as ConsoleAttendanceRouteImport } from './routes/_console.attendance'
+import { Route as ConsoleBillingRouteImport } from './routes/_console.billing'
 import { Route as ConsoleCommunicationsRouteImport } from './routes/_console.communications'
 import { Route as ConsoleDashboardRouteImport } from './routes/_console.dashboard'
 import { Route as ConsoleExamsRouteImport } from './routes/_console.exams'
@@ -42,6 +47,11 @@ const IndexRoute = IndexRouteImport.update({
 } as any)
 const ConsoleRoute = ConsoleRouteImport.update({
   id: '/_console',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcceptInviteRoute = AcceptInviteRouteImport.update({
+  id: '/accept-invite',
+  path: '/accept-invite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -69,9 +79,24 @@ const PricingRoute = PricingRouteImport.update({
   path: '/pricing',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RegisterRoute = RegisterRouteImport.update({
   id: '/register',
   path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConsoleAcademicsRoute = ConsoleAcademicsRouteImport.update({
@@ -87,6 +112,11 @@ const ConsoleAdmissionsRoute = ConsoleAdmissionsRouteImport.update({
 const ConsoleAttendanceRoute = ConsoleAttendanceRouteImport.update({
   id: '/attendance',
   path: '/attendance',
+  getParentRoute: () => ConsoleRoute,
+} as any)
+const ConsoleBillingRoute = ConsoleBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
   getParentRoute: () => ConsoleRoute,
 } as any)
 const ConsoleCommunicationsRoute = ConsoleCommunicationsRouteImport.update({
@@ -154,24 +184,28 @@ const ConsoleStudentsIndexRoute = ConsoleStudentsIndexRouteImport.update({
   path: '/students/',
   getParentRoute: () => ConsoleRoute,
 } as any)
-const ConsoleStudentsStudentIdRoute =
-  ConsoleStudentsStudentIdRouteImport.update({
-    id: '/students/$studentId',
-    path: '/students/$studentId',
-    getParentRoute: () => ConsoleRoute,
-  } as any)
+const ConsoleStudentsStudentIdRoute = ConsoleStudentsStudentIdRouteImport.update({
+  id: '/students/$studentId',
+  path: '/students/$studentId',
+  getParentRoute: () => ConsoleRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/accept-invite': typeof AcceptInviteRoute
   '/auth': typeof AuthRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payment-return': typeof PaymentReturnRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/academics': typeof ConsoleAcademicsRoute
   '/admissions': typeof ConsoleAdmissionsRoute
   '/attendance': typeof ConsoleAttendanceRoute
+  '/billing': typeof ConsoleBillingRoute
   '/communications': typeof ConsoleCommunicationsRoute
   '/dashboard': typeof ConsoleDashboardRoute
   '/exams': typeof ConsoleExamsRoute
@@ -189,15 +223,20 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/accept-invite': typeof AcceptInviteRoute
   '/auth': typeof AuthRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payment-return': typeof PaymentReturnRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/academics': typeof ConsoleAcademicsRoute
   '/admissions': typeof ConsoleAdmissionsRoute
   '/attendance': typeof ConsoleAttendanceRoute
+  '/billing': typeof ConsoleBillingRoute
   '/communications': typeof ConsoleCommunicationsRoute
   '/dashboard': typeof ConsoleDashboardRoute
   '/exams': typeof ConsoleExamsRoute
@@ -217,15 +256,20 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_console': typeof ConsoleRouteWithChildren
+  '/accept-invite': typeof AcceptInviteRoute
   '/auth': typeof AuthRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/payment-return': typeof PaymentReturnRoute
   '/pricing': typeof PricingRoute
+  '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/_console/academics': typeof ConsoleAcademicsRoute
   '/_console/admissions': typeof ConsoleAdmissionsRoute
   '/_console/attendance': typeof ConsoleAttendanceRoute
+  '/_console/billing': typeof ConsoleBillingRoute
   '/_console/communications': typeof ConsoleCommunicationsRoute
   '/_console/dashboard': typeof ConsoleDashboardRoute
   '/_console/exams': typeof ConsoleExamsRoute
@@ -245,15 +289,20 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/accept-invite'
     | '/auth'
     | '/forgot-password'
     | '/login'
     | '/payment-return'
     | '/pricing'
+    | '/privacy'
     | '/register'
+    | '/reset-password'
+    | '/terms'
     | '/academics'
     | '/admissions'
     | '/attendance'
+    | '/billing'
     | '/communications'
     | '/dashboard'
     | '/exams'
@@ -271,15 +320,20 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/accept-invite'
     | '/auth'
     | '/forgot-password'
     | '/login'
     | '/payment-return'
     | '/pricing'
+    | '/privacy'
     | '/register'
+    | '/reset-password'
+    | '/terms'
     | '/academics'
     | '/admissions'
     | '/attendance'
+    | '/billing'
     | '/communications'
     | '/dashboard'
     | '/exams'
@@ -298,15 +352,20 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/_console'
+    | '/accept-invite'
     | '/auth'
     | '/forgot-password'
     | '/login'
     | '/payment-return'
     | '/pricing'
+    | '/privacy'
     | '/register'
+    | '/reset-password'
+    | '/terms'
     | '/_console/academics'
     | '/_console/admissions'
     | '/_console/attendance'
+    | '/_console/billing'
     | '/_console/communications'
     | '/_console/dashboard'
     | '/_console/exams'
@@ -326,12 +385,16 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ConsoleRoute: typeof ConsoleRouteWithChildren
+  AcceptInviteRoute: typeof AcceptInviteRoute
   AuthRoute: typeof AuthRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   LoginRoute: typeof LoginRoute
   PaymentReturnRoute: typeof PaymentReturnRoute
   PricingRoute: typeof PricingRoute
+  PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -348,6 +411,13 @@ declare module '@tanstack/react-router' {
       path: ''
       fullPath: '/'
       preLoaderRoute: typeof ConsoleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/accept-invite': {
+      id: '/accept-invite'
+      path: '/accept-invite'
+      fullPath: '/accept-invite'
+      preLoaderRoute: typeof AcceptInviteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -385,11 +455,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PricingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/register': {
       id: '/register'
       path: '/register'
       fullPath: '/register'
       preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_console/academics': {
@@ -411,6 +502,13 @@ declare module '@tanstack/react-router' {
       path: '/attendance'
       fullPath: '/attendance'
       preLoaderRoute: typeof ConsoleAttendanceRouteImport
+      parentRoute: typeof ConsoleRoute
+    }
+    '/_console/billing': {
+      id: '/_console/billing'
+      path: '/billing'
+      fullPath: '/billing'
+      preLoaderRoute: typeof ConsoleBillingRouteImport
       parentRoute: typeof ConsoleRoute
     }
     '/_console/communications': {
@@ -518,6 +616,7 @@ interface ConsoleRouteChildren {
   ConsoleAcademicsRoute: typeof ConsoleAcademicsRoute
   ConsoleAdmissionsRoute: typeof ConsoleAdmissionsRoute
   ConsoleAttendanceRoute: typeof ConsoleAttendanceRoute
+  ConsoleBillingRoute: typeof ConsoleBillingRoute
   ConsoleCommunicationsRoute: typeof ConsoleCommunicationsRoute
   ConsoleDashboardRoute: typeof ConsoleDashboardRoute
   ConsoleExamsRoute: typeof ConsoleExamsRoute
@@ -538,6 +637,7 @@ const ConsoleRouteChildren: ConsoleRouteChildren = {
   ConsoleAcademicsRoute: ConsoleAcademicsRoute,
   ConsoleAdmissionsRoute: ConsoleAdmissionsRoute,
   ConsoleAttendanceRoute: ConsoleAttendanceRoute,
+  ConsoleBillingRoute: ConsoleBillingRoute,
   ConsoleCommunicationsRoute: ConsoleCommunicationsRoute,
   ConsoleDashboardRoute: ConsoleDashboardRoute,
   ConsoleExamsRoute: ConsoleExamsRoute,
@@ -560,12 +660,16 @@ const ConsoleRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ConsoleRoute: ConsoleRouteWithChildren,
+  AcceptInviteRoute: AcceptInviteRoute,
   AuthRoute: AuthRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   LoginRoute: LoginRoute,
   PaymentReturnRoute: PaymentReturnRoute,
   PricingRoute: PricingRoute,
+  PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
