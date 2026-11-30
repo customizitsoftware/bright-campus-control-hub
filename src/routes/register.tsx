@@ -108,7 +108,6 @@ function Register() {
           startTrial: effectiveMode === "trial",
         },
       });
-
       if (!schoolId) throw new Error("No school was returned. Please try again.");
 
       if (effectiveMode === "trial") {
@@ -196,6 +195,9 @@ function Register() {
           </fieldset>
 
           {notice && <p role="status" className="rounded-lg border border-border bg-card p-4 text-sm">{notice}</p>}
+          <p className="text-xs text-muted-foreground">
+            By continuing you agree to the <Link to="/terms" className="text-primary underline">Terms of Service</Link> and the <Link to="/privacy" className="text-primary underline">Privacy Policy</Link>.
+          </p>
           <Button type="submit" disabled={busy || !plan || !price}>
             {busy ? "Working…" : effectiveMode === "trial" ? "Start free trial" : "Continue to payment"}
           </Button>

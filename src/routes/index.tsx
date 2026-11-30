@@ -609,6 +609,8 @@ function Footer() {
           <Link to="/pricing" className="hover:text-white">Pricing</Link>
           <Link to="/login" className="hover:text-white">Sign in</Link>
           <Link to="/register" className="hover:text-white">Register your school</Link>
+          <Link to="/terms" className="hover:text-white">Terms</Link>
+          <Link to="/privacy" className="hover:text-white">Privacy</Link>
         </nav>
         <p className="text-xs text-sidebar-foreground/60">© {new Date().getFullYear()} SchoolOS. All rights reserved.</p>
       </div>
